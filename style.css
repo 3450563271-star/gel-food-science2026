@@ -1,126 +1,80 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>认识凝胶类食品 | AI驱动的食品科学科普</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <!-- 顶部导航 -->
-  <nav class="navbar">
-    <div class="nav-brand">🧪 凝胶食品科普</div>
-    <ul class="nav-links">
-      <li><a href="#home">首页</a></li>
-      <li><a href="#what">什么是凝胶</a></li>
-      <li><a href="#types">常见类型</a></li>
-      <li><a href="#science">科学原理</a></li>
-      <li><a href="#ai">AI 问答</a></li>
-    </ul>
-  </nav>
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #fff5eb 0%, #ffe8d6 100%);
+  color: #333;
+  line-height: 1.8;
+}
 
-  <!-- 首屏 Hero -->
-  <header id="home" class="hero">
-    <div class="hero-content">
-      <h1>一口 Q 弹藏玄机</h1>
-      <p>AI 驱动的食品科学科普 · 带你认识身边的凝胶类食品</p>
-      <a href="#what" class="btn">开始探索 ↓</a>
-    </div>
-    <div class="hero-emoji">🍮🍬🍡</div>
-  </header>
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 16px 5%;
+  display: flex; justify-content: space-between; align-items: center;
+}
 
-  <!-- 什么是凝胶 -->
-  <section id="what" class="section">
-    <h2>什么是凝胶类食品？</h2>
-    <p class="lead">
-      凝胶类食品，是通过胶凝剂形成<b>三维网络结构</b>，把水分锁住，
-      从而呈现半固体状态的食品。它既不是纯液体，也不是纯固体，
-      而是介于两者之间的"Q 弹"状态。
-    </p>
-    <div class="card-grid">
-      <div class="card">
-        <div class="card-icon">💧</div>
-        <h3>锁水能力</h3>
-        <p>凝胶网络能锁住大量水分，果冻、软糖中 90% 左右都是水。</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🕸️</div>
-        <h3>隐形网络</h3>
-        <p>明胶、果胶、卡拉胶等分子相互连接，织成看不见的立体网。</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎯</div>
-        <h3>质构可控</h3>
-        <p>调整胶体种类和比例，就能做出 Q 弹、脆爽、绵软等不同口感。</p>
-      </div>
-    </div>
-  </section>
+header .logo, header h1 { font-size: 20px; font-weight: bold; color: #ff7a45; }
 
-  <!-- 常见类型 -->
-  <section id="types" class="section alt">
-    <h2>身边的凝胶食品</h2>
-    <p class="lead">点击卡片，看看它们的凝胶秘密。</p>
-    <div class="food-grid" id="foodGrid">
-      <!-- JS 动态渲染 -->
-    </div>
-  </section>
+nav ul { display: flex; list-style: none; gap: 24px; }
+nav a { text-decoration: none; color: #555; font-size: 15px; }
+nav a:hover { color: #ff7a45; }
 
-  <!-- 科学原理 -->
-  <section id="science" class="section">
-    <h2>凝胶是怎么形成的？</h2>
-    <div class="science-flow">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>溶胶</h3>
-        <p>胶体分子均匀分散在水中，溶液可以流动。</p>
-      </div>
-      <div class="arrow">→</div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>交联</h3>
-        <p>温度、pH 或离子变化，分子间开始连接成网。</p>
-      </div>
-      <div class="arrow">→</div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>凝胶</h3>
-        <p>三维网络形成，水分被锁住，变成半固体。</p>
-      </div>
-    </div>
+section { max-width: 1100px; margin: 0 auto; padding: 60px 5%; }
 
-    <div class="note">
-      <b>小知识：</b>果冻里的"胶"不是胶水！琼脂、卡拉胶来自海藻，
-      明胶来自动物胶原蛋白，果胶来自柑橘皮和苹果渣，都是常见的食品原料。
-    </div>
-  </section>
+.hero, .hero-section { text-align: center; padding: 80px 5%; }
+.hero h1, .hero-section h1 { font-size: 42px; color: #ff6b35; margin-bottom: 16px; }
+.hero p, .hero-section p { font-size: 18px; color: #666; margin-bottom: 24px; }
 
-  <!-- AI 问答 -->
-  <section id="ai" class="section alt">
-    <h2>🤖 AI 凝胶小助手</h2>
-    <p class="lead">有问题？问问 AI 助手（本地模拟演示）。</p>
-    <div class="chat-box">
-      <div class="chat-messages" id="chatMessages">
-        <div class="msg bot">你好！我是凝胶食品科普助手，你可以问我"软糖为什么变硬""果冻里的胶安全吗"等问题～</div>
-      </div>
-      <div class="chat-input">
-        <input type="text" id="chatInput" placeholder="输入你的问题...">
-        <button id="chatSend">发送</button>
-      </div>
-    </div>
-    <div class="quick-ask">
-      <span>快速提问：</span>
-      <button class="quick-btn" data-q="软糖放久为什么变硬？">软糖为什么变硬？</button>
-      <button class="quick-btn" data-q="果冻里的胶安全吗？">果冻里的胶安全吗？</button>
-      <button class="quick-btn" data-q="豆腐是凝胶吗？">豆腐是凝胶吗？</button>
-    </div>
-  </section>
+.btn, .btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff8c42, #ff6b35);
+  color: #fff !important; padding: 12px 32px; border-radius: 30px;
+  text-decoration: none; border: none; cursor: pointer; font-size: 15px;
+}
+.btn:hover { transform: translateY(-3px); }
 
-  <footer>
-    <p>《人工智能基础与应用》课程作业 · AI 驱动的食品科学科普展示网页</p>
-    <p>主题：认识凝胶类食品 | 数据来源：公开科普资料整理</p>
-  </footer>
+h2 { font-size: 30px; color: #ff6b35; margin-bottom: 20px; text-align: center; }
+h3 { color: #ff7a45; margin: 12px 0 8px; }
 
-  <script src="script.js"></script>
-</body>
-</html>
+.features, .cards, .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px; margin-top: 30px;
+}
+
+.feature-card, .card {
+  background: #fff; padding: 28px; border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: transform 0.25s;
+}
+.feature-card:hover, .card:hover { transform: translateY(-6px); }
+
+.card { text-align: center; cursor: pointer; }
+.card .emoji, .card .icon { font-size: 44px; margin-bottom: 12px; }
+
+.ai-box, .ai-section {
+  background: #fff; border-radius: 20px; padding: 32px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  max-width: 760px; margin: 0 auto;
+}
+
+.ai-box input, .ai-box textarea {
+  width: 100%; padding: 14px 18px;
+  border: 2px solid #ffd8bf; border-radius: 12px;
+  font-size: 15px; outline: none; margin-bottom: 16px;
+}
+.ai-box input:focus { border-color: #ff7a45; }
+
+#chatResult, .chat-result {
+  margin-top: 20px; padding: 16px;
+  background: #fff8f3; border-radius: 12px; min-height: 60px;
+}
+
+footer { text-align: center; padding: 24px; color: #999; font-size: 14px; }
+
+@media (max-width: 640px) {
+  header { flex-direction: column; gap: 12px; }
+  .hero h1 { font-size: 30px; }
+}
